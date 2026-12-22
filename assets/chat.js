@@ -49,7 +49,7 @@
   var box=document.createElement('div');box.className='bxc';box.setAttribute('role','dialog');box.setAttribute('aria-label','Chat with Byltrex');
   box.innerHTML='<div class="bxc-h"><img class="lg" src="/favicon.svg" alt="" width="36" height="36"><div><b>Byltrex</b><small><i></i>Usually replies within one business day</small></div><button type="button" class="bxc-x" aria-label="Close chat">&times;</button></div>'+
     '<div class="bxc-b" aria-live="polite"></div>'+
-    '<div class="bxc-f"><form novalidate><label class="bxc-hpl">Leave empty<input type="checkbox" tabindex="-1" autocomplete="off" class="bxc-hp"></label><input type="text" aria-label="Type your answer" placeholder="Choose an option above" disabled><button class="bxc-go" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>'+
+    '<div class="bxc-f"><form novalidate><label class="bxc-hpl">Leave empty<input type="checkbox" tabindex="-1" autocomplete="off" class="bxc-hp"></label><input type="text" maxlength="1000" aria-label="Type your answer" placeholder="Choose an option above" disabled><button class="bxc-go" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>'+
     '<p class="bxc-err" role="alert"></p><p class="bxc-p">Your answers go only to us, through Web3Forms. <a href="/privacy/">Privacy Policy</a></p></div>';
   document.body.appendChild(btn);document.body.appendChild(box);
 
@@ -74,7 +74,7 @@
     inp.disabled=false;go.disabled=false;inp.type=type||'text';inp.placeholder=ph;inp.value='';
     if(type==='email'){inp.setAttribute('autocomplete','email');inp.setAttribute('inputmode','email');}else{inp.setAttribute('autocomplete',type==='name'?'name':'off');inp.removeAttribute('inputmode');}
     if(type==='name')inp.type='text';
-    pending={cb:cb,type:type,opt:opt};
+    inp.maxLength=type==='email'?200:(type==='name'?100:1000);pending={cb:cb,type:type,opt:opt};
     if(opt){var w=document.createElement('div');w.className='bxc-o';var s=document.createElement('button');s.type='button';s.className='sk';s.textContent='Skip';
       s.addEventListener('click',function(){w.remove();add('bxc-u','Skip');var p=pending;pending=null;lock();p.cb('');});w.appendChild(s);body.appendChild(w);scroll();pending.skip=w;}
     inp.focus();

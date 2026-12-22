@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Fronter Bots &amp; Hosted VICIdial | Byltrex</title>
 <meta name="description" content="Byltrex AI fronter bots log into your VICIdial as remote agents, ask your qualifying questions and transfer live, qualified customers to your verifiers. Plus hosted VICIdial dialers, AI voice agents and custom SaaS.">
@@ -560,12 +562,12 @@ form{display:flex;flex-direction:column;gap:18px}
         <div class="row2">
           <div class="f">
             <label for="f-name">Full name <span class="req">*</span></label>
-            <input id="f-name" type="text" name="name" autocomplete="name" required>
+            <input id="f-name" type="text" name="name" autocomplete="name" maxlength="100" required>
             <p class="err">Please enter your name</p>
           </div>
           <div class="f">
             <label for="f-company">Company <span class="req">*</span></label>
-            <input id="f-company" type="text" name="company" autocomplete="organization" required>
+            <input id="f-company" type="text" name="company" autocomplete="organization" maxlength="120" required>
             <p class="err">Please enter your company</p>
           </div>
         </div>
@@ -573,12 +575,12 @@ form{display:flex;flex-direction:column;gap:18px}
         <div class="row2">
           <div class="f">
             <label for="f-email">Email <span class="req">*</span></label>
-            <input id="f-email" type="email" name="email" autocomplete="email" required>
+            <input id="f-email" type="email" name="email" autocomplete="email" maxlength="200" required>
             <p class="err">Enter an email like you@company.com</p>
           </div>
           <div class="f">
             <label for="f-phone">Phone / WhatsApp <span class="opt">(optional)</span></label>
-            <input id="f-phone" type="tel" name="phone" autocomplete="tel">
+            <input id="f-phone" type="tel" name="phone" autocomplete="tel" maxlength="30">
           </div>
         </div>
 
@@ -612,7 +614,7 @@ form{display:flex;flex-direction:column;gap:18px}
 
         <div class="f">
           <label for="f-message">Anything we should know? <span class="opt">(optional)</span></label>
-          <textarea id="f-message" name="message" placeholder="Your dialer, campaign, and what you want fixed."></textarea>
+          <textarea id="f-message" name="message" maxlength="2000" placeholder="Your dialer, campaign, and what you want fixed."></textarea>
         </div>
 
         <div class="f">
@@ -743,6 +745,6 @@ form{display:flex;flex-direction:column;gap:18px}
   });
 })();
 </script>
-<script src="/assets/chat.js?v=1" defer></script>
+<script src="/assets/chat.js?v=2" defer></script>
 </body>
 </html>
