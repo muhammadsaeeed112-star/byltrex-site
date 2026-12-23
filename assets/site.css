@@ -21,3 +21,4 @@ a.brand svg.bw{width:auto;height:33px;aspect-ratio:3.2005;border-radius:0;box-sh
 .foot a.brand svg:not(.bw){box-shadow:none}
 .foot a.brand svg.bw{height:28px;transform:translateY(3px)}
 @media(max-width:480px){a.brand{gap:9px}a.brand svg.bw{height:30px}}
+@media(max-width:480px){.foot nav.foot-links{column-gap:16px}}
