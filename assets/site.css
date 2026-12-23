@@ -6,3 +6,10 @@
 @font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-500.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-600.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/jetbrains-mono-500.woff2) format('woff2')}
+
+/* footer contact line */
+.foot .contact{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;font-size:15px;line-height:1.6}
+.foot .contact span{color:#FFFFFF;font-weight:600}
+.foot .contact a{color:#B3BBC5;text-decoration:none}
+.foot .contact a:hover{color:#FFFFFF}
+@media(max-width:640px){.foot .contact{flex-direction:column;gap:2px;width:100%}.foot .contact a{padding:8px 0}}
