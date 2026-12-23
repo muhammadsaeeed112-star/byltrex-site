@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VICIdial AMD Settings Explained Simply | Byltrex</title>
+<meta name="description" content="What each VICIdial answering machine detection setting does in plain English, how to tell which one is wrong, and a simple test you can run on your own phones.">
+<meta name="author" content="Muhammad, Byltrex">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<meta name="theme-color" content="#0A0C0F">
+<link rel="canonical" href="https://www.byltrex.com/blog/vicidial-amd-settings-explained/">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:title" content="VICIdial AMD explained simply: catch machines without hanging up on real people">
+<meta property="og:description" content="What each VICIdial answering machine detection setting does in plain English, how to tell which one is wrong, and a simple test you can run on your own phones.">
+<meta property="og:url" content="https://www.byltrex.com/blog/vicidial-amd-settings-explained/">
+<meta property="og:site_name" content="Byltrex">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://www.byltrex.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Byltrex: AI fronter bots for VICIdial call centers">
+<meta property="article:published_time" content="2026-12-23">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VICIdial AMD explained simply: catch machines without hanging up on real people">
+<meta name="twitter:description" content="What each VICIdial answering machine detection setting does in plain English, how to tell which one is wrong, and a simple test you can run on your own phones.">
+<meta name="twitter:image" content="https://www.byltrex.com/og-image.png">
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.byltrex.com/blog/vicidial-amd-settings-explained/#article", "headline": "VICIdial AMD explained simply: catch machines without hanging up on real people", "description": "What each VICIdial answering machine detection setting does in plain English, how to tell which one is wrong, and a simple test you can run on your own phones.", "author": {"@id": "https://www.byltrex.com/#founder"}, "publisher": {"@id": "https://www.byltrex.com/#org"}, "image": "https://www.byltrex.com/og-image.png", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntityOfPage": "https://www.byltrex.com/blog/vicidial-amd-settings-explained/", "about": ["Answering machine detection", "VICIdial", "Asterisk", "Call center dialing"]}, {"@type": "Person", "@id": "https://www.byltrex.com/#founder", "name": "Muhammad", "jobTitle": "Founder", "worksFor": {"@id": "https://www.byltrex.com/#org"}, "description": "Founder of Byltrex; five years on call-center floors."}, {"@type": "Organization", "@id": "https://www.byltrex.com/#org", "name": "Byltrex", "url": "https://www.byltrex.com/", "logo": "https://www.byltrex.com/apple-touch-icon.png", "email": "muhammad@byltrex.com"}, {"@type": "FAQPage", "@id": "https://www.byltrex.com/blog/vicidial-amd-settings-explained/#faq", "mainEntity": [{"@type": "Question", "name": "What is AMD in VICIdial?", "acceptedAnswer": {"@type": "Answer", "text": "AMD stands for answering machine detection. It listens to the first few seconds after a call is answered and decides whether it heard a person or a machine. It uses the AMD application built into Asterisk, the phone system VICIdial runs on."}}, {"@type": "Question", "name": "What is the best AMD setting for VICIdial?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single best setting, because it depends on your carrier, your leads and how people answer. Start from the settings you have, test them on your own phones, find the reason AMD gave for each mistake, and change one setting at a time."}}, {"@type": "Question", "name": "What does NOTSURE mean in AMD?", "acceptedAnswer": {"@type": "Answer", "text": "NOTSURE means AMD ran out of time or didn't get usable audio, so it couldn't decide. Treat it as a possible customer. Hanging up on every NOTSURE call can throw away real people."}}, {"@type": "Question", "name": "Should I turn AMD off?", "acceptedAnswer": {"@type": "Answer", "text": "It is worth testing if you call a small, expensive list, where losing one real customer costs more than your agents hearing some voicemails. On large lists most floors keep AMD on, with gentle settings and a second check by the fronter."}}]}]}
+</script>
+
+<link rel="preload" href="/fonts/space-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1">
+
+<style>
+:root{--bg:#0A0C0F;--bg2:#0D1014;--card:#11151A;--line:#1C2128;--line2:#2A313B;--w:#FFFFFF;--t:#E8ECF1;--dim:#B3BBC5;--mute:#8C95A1;--acc:#B6F23C;--acc35:rgba(182,242,60,.35);
+--fd:'Space Grotesk',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:var(--fb);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--fd);color:var(--w)}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--w)}
+.brand svg{width:36px;height:36px;flex-shrink:0;border-radius:9px;box-shadow:0 0 0 1px var(--line2)}
+.brand span{font-family:var(--fd);font-weight:700;font-size:20px;letter-spacing:-.02em}
+header{position:sticky;top:0;z-index:50;background:rgba(10,12,15,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+html{scroll-padding-top:88px}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:15px}
+.nav-links a:not(.btn){color:var(--dim);transition:color .2s}
+.nav-links a:not(.btn):hover{color:var(--w)}
+@media(max-width:820px){.nav-links a:not(.btn){display:none}header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,12,15,.96)}}
+article p a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.tm{max-width:1200px;margin:0 auto;padding:0 24px 32px;font-size:13px;color:var(--mute)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 24px;max-width:1200px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;background:var(--acc);color:#0A0C0F;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(182,242,60,.22)}
+.btn-lg{min-height:56px;padding:0 32px;font-size:17px;border-radius:12px}
+.chip{display:inline-flex;align-items:center;font-family:var(--fm);font-weight:500;font-size:12px;line-height:1;letter-spacing:.06em;padding:4px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--mute);white-space:nowrap;vertical-align:2px}
+.chip.go{background:var(--acc);border-color:var(--acc);color:#0A0C0F}
+
+article{max-width:760px;margin:0 auto;padding:80px 24px 40px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);margin-bottom:36px;min-height:44px}
+.back:hover{color:var(--w)}
+.meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:20px}
+article h1{font-weight:600;font-size:clamp(36px,5vw,54px);line-height:1.06;letter-spacing:-.035em;margin-bottom:22px;text-wrap:balance}
+.intro{font-size:20px;line-height:1.6;color:var(--dim);margin-bottom:48px}
+article h2{font-weight:700;font-size:clamp(24px,3vw,30px);line-height:1.2;letter-spacing:-.02em;margin:56px 0 16px;text-wrap:balance}
+article p{color:var(--dim);margin-bottom:20px}
+article p strong{color:var(--t);font-weight:600}
+article ul{margin:0 0 24px 0;padding-left:0;list-style:none}
+article li{position:relative;padding-left:24px;color:var(--dim);margin-bottom:12px}
+article li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+article li strong{color:var(--t);font-weight:600}
+figure{margin:36px 0;padding:24px;background:var(--card);border:1px solid var(--line2);border-radius:16px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{margin-top:14px;font-size:14px;color:var(--mute)}
+.callout{margin:36px 0;padding:22px 24px;border:1px solid var(--line2);border-left:none;border-radius:14px;background:var(--card);font-size:16px;color:var(--dim)}
+.callout b{color:var(--w)}
+.end{max-width:760px;margin:24px auto 0;padding:0 24px 112px}
+.end-box{border:1px solid var(--line2);border-radius:20px;background:var(--card);padding:40px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.end-box h2{font-weight:700;font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.end-box p{color:var(--dim)}
+.note{font-size:14px;color:var(--mute)}
+footer{border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:40px 24px;max-width:1200px;margin:0 auto}
+.foot .brand svg{width:30px;height:30px;border-radius:8px}
+.foot .brand span{font-size:17px}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap;font-size:15px}
+.foot-links a{color:var(--dim)}
+.foot-links a:hover{color:var(--w)}
+.copy{font-size:14px;color:var(--mute)}
+@media(max-width:480px){.brand svg{width:32px;height:32px}.brand span{font-size:18px}article{padding-top:48px}.end-box{padding:28px}}
+
+.answer{margin:0 0 36px;padding:24px 26px;background:var(--card);border:1px solid rgba(182,242,60,.35);border-radius:16px}
+.answer p{margin:0;color:var(--t);font-size:18px;line-height:1.65}
+.answer .answer-l{font-family:var(--fm);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.faq{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.faq details{background:var(--card);border:1px solid #1F252D;border-radius:14px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 22px;min-height:44px;font-family:var(--fd);font-weight:600;font-size:17px;color:var(--w)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex-shrink:0;transition:transform .2s;stroke:var(--mute)}
+.faq details[open] summary svg{transform:rotate(45deg);stroke:var(--acc)}
+.faq .a{padding:0 22px 20px;color:var(--dim);margin:0}
+
+article ol{margin:0 0 24px;padding:0;list-style:none;counter-reset:n}
+article ol li{counter-increment:n;padding-left:32px}
+article ol li::before{content:counter(n) ".";left:0;top:0;width:auto;height:auto;border-radius:0;background:none;color:var(--acc);font-weight:600}
+.tb{width:100%;border-collapse:collapse;margin:20px 0 24px;font-size:15.5px;line-height:1.55}
+.tb th,.tb td{text-align:left;vertical-align:top;padding:14px 14px 14px 0;border-bottom:1px solid var(--line2)}
+.tb thead th{font-family:var(--fb);font-size:13.5px;font-weight:600;color:var(--mute)}
+.tb tbody th{font-family:var(--fb);font-weight:600;color:var(--w);width:30%}
+.tb td{color:var(--dim)}
+.tb code{font-family:var(--fm);font-size:12.5px;color:var(--acc);overflow-wrap:anywhere}
+.tb th code{display:block;font-weight:500;margin-top:2px}
+@media(max-width:640px){.tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tb,.tb tbody,.tb tr,.tb th,.tb td{display:block;width:auto}.tb tbody th{width:auto;padding:16px 0 4px;border:0}
+.tb td{padding:4px 0;border:0}.tb td::before{content:attr(data-l) ": ";color:var(--mute)}.tb tr{border-bottom:1px solid var(--line2);padding-bottom:14px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bmark" viewBox="0 0 100 100"><rect width="100" height="100" rx="25" fill="#0A0C0F"/><path transform="translate(22.00 20.00) scale(0.09105)" fill="#B6F23C" fill-rule="evenodd" d="M0.0 329.5L0.0 0.0L204.2 0.0C326.7 0.0 414.1 0.4 422.5 1.0C455.6 3.3 481.7 9.8 505.1 21.6C554.3 46.2 583.6 88.5 591.1 146.0C592.9 160.0 592.6 195.0 590.6 208.5C583.1 257.5 563.5 287.6 523.4 311.6C522.4 312.3 521.7 313.0 522.0 313.2C522.3 313.5 526.8 315.8 532.0 318.5C546.1 325.6 559.4 334.7 569.8 344.5C593.3 366.6 606.5 392.8 612.7 429.9C615.2 444.9 615.2 486.6 612.7 503.0C603.5 561.5 575.6 604.2 529.2 630.4C502.5 645.5 466.8 655.5 430.3 658.0C421.1 658.6 336.3 659.0 207.8 659.0L0.0 659.0L0.0 329.5ZM429.6 536.2C459.7 529.7 477.0 510.2 480.9 478.5C483.2 459.4 481.6 435.7 477.0 422.6C471.3 406.1 458.8 393.6 441.4 387.0C428.1 382.0 428.5 382.0 280.2 382.0L142.0 382.0L142.0 459.8C142.0 502.6 142.3 537.9 142.6 538.3C142.9 538.6 205.6 538.7 281.8 538.5C414.7 538.1 420.9 538.0 429.6 536.2ZM419.5 257.7C436.2 252.7 447.4 243.6 453.9 229.9C459.9 217.3 461.3 208.6 460.7 186.7C460.3 167.1 459.2 161.0 454.2 151.0C450.4 143.1 440.8 134.0 431.8 129.6C417.6 122.7 423.8 123.0 275.5 123.0L142.0 123.0L142.0 191.5L142.0 260.0L277.8 259.8C404.6 259.5 413.9 259.4 419.5 257.7Z"/></symbol>
+    <symbol id="bonly" viewBox="0 0 100 100"><path transform="translate(22.00 20.00) scale(0.09105)" fill="#B6F23C" fill-rule="evenodd" d="M0.0 329.5L0.0 0.0L204.2 0.0C326.7 0.0 414.1 0.4 422.5 1.0C455.6 3.3 481.7 9.8 505.1 21.6C554.3 46.2 583.6 88.5 591.1 146.0C592.9 160.0 592.6 195.0 590.6 208.5C583.1 257.5 563.5 287.6 523.4 311.6C522.4 312.3 521.7 313.0 522.0 313.2C522.3 313.5 526.8 315.8 532.0 318.5C546.1 325.6 559.4 334.7 569.8 344.5C593.3 366.6 606.5 392.8 612.7 429.9C615.2 444.9 615.2 486.6 612.7 503.0C603.5 561.5 575.6 604.2 529.2 630.4C502.5 645.5 466.8 655.5 430.3 658.0C421.1 658.6 336.3 659.0 207.8 659.0L0.0 659.0L0.0 329.5ZM429.6 536.2C459.7 529.7 477.0 510.2 480.9 478.5C483.2 459.4 481.6 435.7 477.0 422.6C471.3 406.1 458.8 393.6 441.4 387.0C428.1 382.0 428.5 382.0 280.2 382.0L142.0 382.0L142.0 459.8C142.0 502.6 142.3 537.9 142.6 538.3C142.9 538.6 205.6 538.7 281.8 538.5C414.7 538.1 420.9 538.0 429.6 536.2ZM419.5 257.7C436.2 252.7 447.4 243.6 453.9 229.9C459.9 217.3 461.3 208.6 460.7 186.7C460.3 167.1 459.2 161.0 454.2 151.0C450.4 143.1 440.8 134.0 431.8 129.6C417.6 122.7 423.8 123.0 275.5 123.0L142.0 123.0L142.0 191.5L142.0 260.0L277.8 259.8C404.6 259.5 413.9 259.4 419.5 257.7Z"/></symbol>
+  </defs></svg>
+
+<header>
+  <div class="nav">
+    <a href="/" class="brand" aria-label="Byltrex home"><svg aria-hidden="true"><use href="#bmark"/></svg><span>Byltrex</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/#services">Services</a>
+      <a href="/#how">How it works</a>
+      <a href="/#insights">Insights</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#get-started" class="btn">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article>
+  <a href="/#insights" class="back">← All insights</a>
+  <div class="meta"><span class="chip">VICIDIAL</span><span>By Muhammad, Founder</span><span>·</span><time datetime="2026-12-23">Dec 23, 2026</time><span>·</span><span>6 min read</span></div>
+  <h1>VICIdial AMD explained simply: catch machines without hanging up on real people</h1>
+
+  <div class="answer">
+    <p class="answer-l">Short answer</p>
+    <p>Answering machine detection (AMD) is a guess based on silence and speech. Set it too strict and it hangs up on real people. Set it too loose and voicemails reach your agents. Test it on your own phones, look at the reason AMD gave for each mistake, change one setting at a time, and send “not sure” calls to a fronter instead of hanging up.</p>
+  </div>
+
+  <p class="intro">Most AMD guides hand you a line of numbers to paste in. The trouble is that those numbers came from somebody else’s carrier and somebody else’s leads. This guide explains what each setting does, so you can fix your own.</p>
+
+  <h2>How does AMD decide who answered?</h2>
+  <p>AMD doesn’t understand words. It only measures how long the sound and the silence last. A person usually says a short “hello” and then waits. A voicemail usually keeps talking. AMD bets on that difference.</p>
+  <p>It ends with one of three answers: <strong>person</strong>, <strong>machine</strong> or <strong>not sure</strong>. If the person hangs up while it is still listening, it records that instead.</p>
+
+  <h2>Which mistake costs you more?</h2>
+  <p>AMD makes two kinds of mistake, and only one of them is easy to see.</p>
+  <ul>
+    <li><strong>A machine gets through.</strong> Your agent hears a voicemail, marks it <span class="chip">A</span> and moves on. Annoying, but you can count it.</li>
+    <li><strong>A real person gets hung up on.</strong> The call is marked <span class="chip">AA</span>, like any other machine. No agent hears it, so nobody complains.</li>
+  </ul>
+  <p>Here is an example with made-up numbers. Say 1,000 real people answer today and AMD wrongly calls 5% of them machines. That is 50 people who picked up the phone, on leads you paid for, and got silence and a hang-up. Your report shows 50 more answering machines caught.</p>
+
+  <h2>What does each AMD setting do?</h2>
+  <p>These are the five settings that matter most. The small names are the ones Asterisk uses, and the times are in milliseconds, so 1000 is one second.</p>
+  <table class="tb">
+    <thead><tr><th scope="col">Setting</th><th scope="col">What it does</th><th scope="col">If set too low</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Initial silence<code>initialSilence</code></th><td data-l="What it does">How long the line can stay quiet before anyone speaks. Longer than this means machine.</td><td data-l="If set too low">People who pick up and take a second to say hello get hung up on.</td></tr>
+      <tr><th scope="row">Greeting length<code>greeting</code></th><td data-l="What it does">How long the first greeting can last. Longer than this means machine.</td><td data-l="If set too low">Anyone with a long hello gets hung up on, such as an office that says its full name.</td></tr>
+      <tr><th scope="row">Number of words<code>maximumNumberOfWords</code></th><td data-l="What it does">How many words the greeting can have. More than this means machine.</td><td data-l="If set too low">“Hello? Yes, who is this?” can look like a voicemail.</td></tr>
+      <tr><th scope="row">Silence after greeting<code>afterGreetingSilence</code></th><td data-l="What it does">How long the quiet after the greeting must last. Longer than this means person.</td><td data-l="If set too low">A voicemail that pauses for breath gets passed to your agent as a person.</td></tr>
+      <tr><th scope="row">Total time<code>totalAnalysisTime</code></th><td data-l="What it does">The most time AMD can spend deciding. If it runs out, the answer is “not sure”.</td><td data-l="If set too low">More calls end as “not sure”.</td></tr>
+    </tbody>
+  </table>
+  <p>Setting them too high has a price too. Raise the first three and more voicemails get through. Raise silence after greeting and real people hear a longer gap before anyone talks to them, so some hang up.</p>
+
+  <h2>How do you find out which setting is wrong?</h2>
+  <p>AMD gives a reason with every decision. Most people never look at it, and it points almost straight at the setting to change. When AMD gets a real person wrong, check the reason:</p>
+  <table class="tb">
+    <thead><tr><th scope="col">Reason</th><th scope="col">What happened</th><th scope="col">What to try</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>INITIALSILENCE</code></th><td data-l="What happened">The person was slow to speak</td><td data-l="What to try">Raise initial silence</td></tr>
+      <tr><th scope="row"><code>LONGGREETING</code></th><td data-l="What happened">The person’s hello was too long</td><td data-l="What to try">Raise greeting length</td></tr>
+      <tr><th scope="row"><code>MAXWORDS</code></th><td data-l="What happened">The person said too many words</td><td data-l="What to try">Raise number of words</td></tr>
+      <tr><th scope="row"><code>TOOLONG</code></th><td data-l="What happened">AMD ran out of time and gave “not sure”</td><td data-l="What to try">Look at where “not sure” calls go before you touch the timing</td></tr>
+      <tr><th scope="row"><code>NOAUDIODATA</code></th><td data-l="What happened">AMD heard nothing at all</td><td data-l="What to try">Check audio with your carrier. This isn’t a tuning problem</td></tr>
+    </tbody>
+  </table>
+  <p>Where you see the reason depends on your VICIdial version. If you can’t find it in your AMD reports, ask whoever manages your server to pull it from the logs.</p>
+
+  <h2>How do you test AMD without wasting leads?</h2>
+  <p>Use your own phones, because you already know the right answer for every call.</p>
+  <ol>
+    <li><strong>Make a small test list</strong> of 10 to 20 phones that belong to you and your team, on different mobile networks.</li>
+    <li><strong>Put it in a test campaign</strong> with the same carrier and the same AMD settings as your live one.</li>
+    <li><strong>Answer the way customers do.</strong> A quick “hello”. A slow one. “Hello? Hello?” A long business greeting. A TV on in the background. Let some go to voicemail.</li>
+    <li><strong>Write down the truth and what AMD said</strong> for each call.</li>
+    <li><strong>Find the most common reason</strong> behind the mistakes, change that one setting, and run the same test again.</li>
+  </ol>
+  <p>Change one setting at a time. If you change three and it improves, you won’t know which one did it.</p>
+
+  <h2>What should happen when AMD isn’t sure?</h2>
+  <p><strong>Send the call to someone who can listen.</strong> “Not sure” can be a real customer on a bad line. A fronter, human or bot, can tell within a few seconds, and a voicemail that slips through costs far less than a lost customer.</p>
+  <p>This also lets you loosen AMD overall. It only has to catch the obvious machines, because the fronter catches the rest.</p>
+
+  <h2>What about iPhone call screening?</h2>
+  <p>Newer iPhones can answer an unknown number by themselves, ask the caller for a name and a reason, and show the reply on the screen. The owner then decides whether to pick up. AMD wasn’t built for this: it hears a voice and has to call it a person or a machine, when it is really a person who hasn’t decided yet.</p>
+  <p>No AMD setting fixes that. Decide what your fronter does when it hears a screener, and give it a short, honest line to say: who is calling and why.</p>
+
+  <h2>Is hanging up on real people a legal problem too?</h2>
+  <p>It can be. For telemarketing calls in the US, <a href="https://www.law.cornell.edu/cfr/text/47/64.1200" rel="noopener">FCC rules</a> limit abandoned calls to 3% of calls answered live by a person, measured over 30 days for each campaign. A call counts as abandoned if the person isn’t connected to a live sales representative within two seconds of finishing their greeting. A slow or over-strict AMD can work against you here. Ask your compliance adviser how it applies to your campaign, especially if a bot answers first.</p>
+
+  <h2>Quick checklist</h2>
+  <ul>
+    <li>AMD is on only for auto-dial campaigns. In VICIdial, calls go through it when the campaign’s routing extension is 8369.</li>
+    <li>You have tested it on your own phones this month.</li>
+    <li>You know the most common reason behind its mistakes.</li>
+    <li>“Not sure” calls go to a fronter.</li>
+    <li>You test again whenever you change carrier.</li>
+  </ul>
+  <p>Machines are only one reason bad calls reach your closers. <a href="/blog/why-verifiers-get-bad-transfers/">Why your verifiers keep getting bad transfers</a> covers the other six.</p>
+
+  <h2 id="faq">Frequently asked questions</h2>
+  <div class="faq">
+    <details>
+      <summary>What is AMD in VICIdial?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <p class="a">AMD stands for answering machine detection. It listens to the first few seconds after a call is answered and decides whether it heard a person or a machine. It uses the AMD application built into Asterisk, the phone system VICIdial runs on.</p>
+    </details>
+    <details>
+      <summary>What is the best AMD setting for VICIdial?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <p class="a">There is no single best setting, because it depends on your carrier, your leads and how people answer. Start from the settings you have, test them on your own phones, find the reason AMD gave for each mistake, and change one setting at a time.</p>
+    </details>
+    <details>
+      <summary>What does NOTSURE mean in AMD?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <p class="a">NOTSURE means AMD ran out of time or didn't get usable audio, so it couldn't decide. Treat it as a possible customer. Hanging up on every NOTSURE call can throw away real people.</p>
+    </details>
+    <details>
+      <summary>Should I turn AMD off?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <p class="a">It is worth testing if you call a small, expensive list, where losing one real customer costs more than your agents hearing some voicemails. On large lists most floors keep AMD on, with gentle settings and a second check by the fronter.</p>
+    </details>
+  </div>
+</article>
+
+<section class="end" aria-labelledby="endTitle">
+  <div class="end-box">
+    <h2 id="endTitle">Want a second check after AMD?</h2>
+    <p>Our AI fronter bots listen to the calls AMD lets through and catch machines it missed. Tell us your dialer and campaign, and we’ll tell you how we’d set it up.</p>
+    <a href="/#get-started" class="btn btn-lg">Get a Quote</a>
+    <p class="note">Reply within one business day</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <a href="/" class="brand" aria-label="Byltrex home"><svg aria-hidden="true"><use href="#bmark"/></svg><span>Byltrex</span></a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="mailto:muhammad@byltrex.com">muhammad@byltrex.com</a>
+      <a href="/#services">Services</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#insights">Insights</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+    <span class="copy">© <span id="yr">2026</span> Byltrex</span>
+  </div>
+  <p class="tm">VICIdial is a registered trademark of the VICIdial Group. Byltrex is not affiliated with it.</p>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="/assets/chat.js?v=2" defer></script>
+</body>
+</html>
