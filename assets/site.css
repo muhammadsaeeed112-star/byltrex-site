@@ -13,3 +13,11 @@
 .foot .contact a{color:#B3BBC5;text-decoration:none}
 .foot .contact a:hover{color:#FFFFFF}
 @media(max-width:640px){.foot .contact{gap:2px;width:100%}.foot .contact a{padding:8px 0}}
+
+/* logo: lime tile + lettering */
+a.brand{gap:11px}
+a.brand svg{box-shadow:none}
+a.brand svg.bw{width:auto;height:33px;aspect-ratio:3.2005;border-radius:0;box-shadow:none;transform:translateY(3px)}
+.foot a.brand svg:not(.bw){box-shadow:none}
+.foot a.brand svg.bw{height:28px;transform:translateY(3px)}
+@media(max-width:480px){a.brand{gap:9px}a.brand svg.bw{height:30px}}

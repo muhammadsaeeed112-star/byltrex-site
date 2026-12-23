@@ -11,7 +11,7 @@
   '.bxc{position:fixed;right:24px;bottom:24px;z-index:91;width:404px;max-width:calc(100vw - 32px);height:640px;max-height:calc(100vh - 48px);background:#0A0C0F;border:1px solid #2A313B;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.7);display:none;flex-direction:column;overflow:hidden;font:400 15px/1.55 '+F+';color:#E8ECF1;text-align:left}'+
   '.bxc.open{display:flex;animation:bxcIn .28s cubic-bezier(.2,.8,.2,1)}@keyframes bxcIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}'+
   '.bxc-h{display:flex;align-items:center;gap:12px;padding:16px 14px 16px 18px;background:#11151A}'+
-  '.bxc-h .bxc-lg{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:block;box-shadow:0 0 0 1px #2A313B}'+
+  '.bxc-h .bxc-lg{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:block;}'+
   '.bxc-h>div{flex:1;min-width:0}.bxc-h b{display:block;font:600 17px/1.2 '+FD+';color:#fff}'+
   '.bxc-h small{display:block;font-size:12.5px;line-height:1.35;color:#8C95A1;margin-top:3px}'+
   '.bxc-ib{width:40px;height:40px;flex-shrink:0;border-radius:12px;border:0;background:transparent;color:#B3BBC5;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}'+
@@ -51,7 +51,7 @@
   var btn=document.createElement('button');btn.type='button';btn.className='bxc-btn';btn.setAttribute('aria-label','Chat with us');
   btn.innerHTML=ic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')+'<span>Chat with us</span>';
   var box=document.createElement('div');box.className='bxc';box.setAttribute('role','dialog');box.setAttribute('aria-label','Chat with Byltrex');
-  box.innerHTML='<div class="bxc-h"><img class="bxc-lg" src="/favicon.svg" alt="" width="42" height="42"><div><b>Byltrex</b><small>Replies within one business day</small></div>'+
+  box.innerHTML='<div class="bxc-h"><img class="bxc-lg" src="/favicon.svg?v=2" alt="" width="42" height="42"><div><b>Byltrex</b><small>Replies within one business day</small></div>'+
     '<button type="button" class="bxc-ib bxc-re" aria-label="Start over" title="Start over">'+ic('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>')+'</button>'+
     '<button type="button" class="bxc-ib bxc-x" aria-label="Close chat" title="Close">'+ic('<path d="M6 6l12 12M18 6L6 18"/>')+'</button></div>'+
     '<div class="bxc-pg" aria-hidden="true"><i></i></div><div class="bxc-b" role="log" aria-live="polite"></div>'+
