@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How AI Fronter Bots Work Inside VICIdial | Byltrex</title>
 <meta name="description" content="How an AI fronter bot plugs into VICIdial as a remote agent: the call flow, answering machine detection, qualifying questions, transfers to your verifier in-group and status write-back.">
-<meta name="author" content="Muhammad, Byltrex">
+<meta name="author" content="Byltrex">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0A0C0F">
 <link rel="canonical" href="https://www.byltrex.com/blog/how-ai-fronter-bots-work-inside-vicidial/">
@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://www.byltrex.com/og-image.png">
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.byltrex.com/blog/how-ai-fronter-bots-work-inside-vicidial/#article", "headline": "How AI fronter bots work inside VICIdial", "description": "How an AI fronter bot plugs into VICIdial as a remote agent: the call flow, answering machine detection, qualifying questions, transfers to your verifier in-group and status write-back.", "author": {"@id": "https://www.byltrex.com/#founder"}, "publisher": {"@id": "https://www.byltrex.com/#org"}, "image": "https://www.byltrex.com/og-image.png", "datePublished": "2026-11-10", "dateModified": "2026-11-11", "mainEntityOfPage": "https://www.byltrex.com/blog/how-ai-fronter-bots-work-inside-vicidial/", "about": ["AI fronter bots", "VICIdial", "Remote agents", "Answering machine detection"]}, {"@type": "Person", "@id": "https://www.byltrex.com/#founder", "name": "Muhammad", "jobTitle": "Founder", "worksFor": {"@id": "https://www.byltrex.com/#org"}, "description": "Founder of Byltrex; five years on call-center floors."}, {"@type": "Organization", "@id": "https://www.byltrex.com/#org", "name": "Byltrex", "url": "https://www.byltrex.com/", "logo": "https://www.byltrex.com/apple-touch-icon.png", "email": "muhammad@byltrex.com"}, {"@type": "FAQPage", "@id": "https://www.byltrex.com/blog/how-ai-fronter-bots-work-inside-vicidial/#faq", "mainEntity": [{"@type": "Question", "name": "What is an AI fronter bot?", "acceptedAnswer": {"@type": "Answer", "text": "An AI fronter bot is software that does a call center fronter's job: it opens the call, asks a few qualifying questions and transfers only live, qualified customers to a verifier. In VICIdial it logs in as a remote agent, so it works inside the campaigns you already run."}}, {"@type": "Question", "name": "How does an AI fronter bot connect to VICIdial?", "acceptedAnswer": {"@type": "Answer", "text": "Each bot is a VICIdial remote agent with its own user and extension. The extension is routed over a SIP carrier to the bot's server, so your campaign sends answered calls to the bot like any other agent and gets the result written back to the lead."}}, {"@type": "Question", "name": "What happens to calls the bot doesn't transfer?", "acceptedAnswer": {"@type": "Answer", "text": "The bot writes a status back to the lead through VICIdial's API, for example A for answering machines, DNC for do-not-call requests or a custom DNQ status for non-qualifiers, so your recycling rules and reports stay accurate."}}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.byltrex.com/blog/how-ai-fronter-bots-work-inside-vicidial/#article", "headline": "How AI fronter bots work inside VICIdial", "description": "How an AI fronter bot plugs into VICIdial as a remote agent: the call flow, answering machine detection, qualifying questions, transfers to your verifier in-group and status write-back.", "author": {"@id": "https://www.byltrex.com/#org"}, "publisher": {"@id": "https://www.byltrex.com/#org"}, "image": "https://www.byltrex.com/og-image.png", "datePublished": "2026-11-10", "dateModified": "2026-11-11", "mainEntityOfPage": "https://www.byltrex.com/blog/how-ai-fronter-bots-work-inside-vicidial/", "about": ["AI fronter bots", "VICIdial", "Remote agents", "Answering machine detection"]}, {"@type": "Organization", "@id": "https://www.byltrex.com/#org", "name": "Byltrex", "url": "https://www.byltrex.com/", "logo": "https://www.byltrex.com/apple-touch-icon.png", "email": "muhammad@byltrex.com"}, {"@type": "FAQPage", "@id": "https://www.byltrex.com/blog/how-ai-fronter-bots-work-inside-vicidial/#faq", "mainEntity": [{"@type": "Question", "name": "What is an AI fronter bot?", "acceptedAnswer": {"@type": "Answer", "text": "An AI fronter bot is software that does a call center fronter's job: it opens the call, asks a few qualifying questions and transfers only live, qualified customers to a verifier. In VICIdial it logs in as a remote agent, so it works inside the campaigns you already run."}}, {"@type": "Question", "name": "How does an AI fronter bot connect to VICIdial?", "acceptedAnswer": {"@type": "Answer", "text": "Each bot is a VICIdial remote agent with its own user and extension. The extension is routed over a SIP carrier to the bot's server, so your campaign sends answered calls to the bot like any other agent and gets the result written back to the lead."}}, {"@type": "Question", "name": "What happens to calls the bot doesn't transfer?", "acceptedAnswer": {"@type": "Answer", "text": "The bot writes a status back to the lead through VICIdial's API, for example A for answering machines, DNC for do-not-call requests or a custom DNQ status for non-qualifiers, so your recycling rules and reports stay accurate."}}]}]}
 </script>
 
 <link rel="preload" href="/fonts/space-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -132,7 +132,7 @@ footer{border-top:1px solid var(--line)}
 <main>
 <article>
   <a href="/#insights" class="back">← All insights</a>
-  <div class="meta"><span class="chip">AI FRONTERS</span><span>By Muhammad, Founder</span><span>·</span><time datetime="2026-11-10">Nov 10, 2026</time><span>·</span><span>5 min read</span></div>
+  <div class="meta"><span class="chip">AI FRONTERS</span><span>By the Byltrex team</span><span>·</span><time datetime="2026-11-10">Nov 10, 2026</time><span>·</span><span>5 min read</span></div>
   <h1>How AI fronter bots work inside VICIdial</h1>
   <div class="answer">
     <p class="answer-l">Short answer</p>
@@ -242,6 +242,6 @@ footer{border-top:1px solid var(--line)}
   <p class="tm">VICIdial is a registered trademark of the VICIdial Group. Byltrex is not affiliated with it.</p>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
-<script src="/assets/chat.js?v=2" defer></script>
+<script src="/assets/chat.js?v=3" defer></script>
 </body>
 </html>

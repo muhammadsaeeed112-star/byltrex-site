@@ -120,7 +120,7 @@
     fetch('https://api.web3forms.com/submit',{method:'POST',body:fd,headers:{Accept:'application/json'},signal:ctrl?ctrl.signal:undefined})
       .then(function(r){return r.json();})
       .then(function(r){if(!r.success)throw 0;t.remove();
-        add('bxc-a','Thanks, '+esc(first())+'. Muhammad will reply to '+esc(A.email)+' within one business day. Check your spam folder for muhammad@byltrex.com.');
+        add('bxc-a','Thanks, '+esc(first())+'. We\u2019ll reply to '+esc(A.email)+' within one business day. Check your spam folder for muhammad@byltrex.com.');
         lock('Chat sent');})
       .catch(function(){t.remove();
         var href='mailto:muhammad@byltrex.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines().map(function(l){return l[0]+': '+l[1];}).join('\n'));
