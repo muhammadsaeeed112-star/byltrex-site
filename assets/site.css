@@ -22,3 +22,8 @@ a.brand svg.bw{width:auto;height:33px;aspect-ratio:3.2005;border-radius:0;box-sh
 .foot a.brand svg.bw{height:28px;transform:translateY(3px)}
 @media(max-width:480px){a.brand{gap:9px}a.brand svg.bw{height:30px}}
 @media(max-width:480px){.foot nav.foot-links{column-gap:16px}}
+/* social icons in footer */
+.foot .social{display:flex;gap:6px;margin:0 -11px}
+.foot .social a{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;color:#E8ECF1;transition:color .15s}
+.foot .social a:hover,.foot .social a:focus-visible{color:#B6F23C}
+.foot .social svg{width:22px;height:22px;display:block}
